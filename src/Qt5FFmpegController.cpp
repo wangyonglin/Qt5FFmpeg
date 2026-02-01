@@ -1,5 +1,5 @@
 #include "Qt5FFmpegController.h"
-#include "Qt5FFmpegSync.h"
+#include "Qt5FrameSync.h"
 #include <QDateTime>
 #include <QElapsedTimer>
 #include <QMutexLocker>
@@ -25,7 +25,7 @@ Qt5FFmpegController::~Qt5FFmpegController()
 bool Qt5FFmpegController::replay(const QString &url)
 {
     if (!context)return false;
-    return context->initload(url);
+    return context->initContext(url);
 }
 void Qt5FFmpegController::start()
 {
@@ -35,7 +35,7 @@ void Qt5FFmpegController::start()
     qDebug() << "PlayerWorker all started";
 }
 
-void Qt5FFmpegController::loop()
+void Qt5FFmpegController::thread()
 {
 
     QElapsedTimer timer;
@@ -54,13 +54,13 @@ void Qt5FFmpegController::loop()
         if (packetObject.getStreamIndex() == context->getAudioStreamIndex()) {
             Qt5FrameObject  frameObject;
             if(context->getAudioReceiveFrame(packetObject,frameObject)){
-                qDebug() << "m_audio_frame_queue:" << m_audio_frame_queue->size();
+                //qDebug() << "m_audio_frame_queue:" << m_audio_frame_queue->size();
                m_audio_frame_queue->enqueue(frameObject);
             }
         } else if (packetObject.getStreamIndex() == context->getVideoStreamIndex()) {
             Qt5FrameObject  frameObject;
             if(context->getVideoReceiveFrame(packetObject,frameObject)){
-                qDebug() << "m_video_frame_queue:" << m_video_frame_queue->size();
+                //qDebug() << "m_video_frame_queue:" << m_video_frame_queue->size();
                 m_video_frame_queue->enqueue(frameObject);
             }
         }

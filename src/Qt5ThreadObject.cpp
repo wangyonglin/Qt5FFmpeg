@@ -74,7 +74,7 @@ void Qt5ThreadObject::run()
             QMutexLocker locker(&mutex);
             waitFlag.wait(&mutex, timeout);
         }else{
-            loop();
+            thread();
         }
     }
     reset();

@@ -35,7 +35,7 @@ Qt5FFmpegDemuxer::~Qt5FFmpegDemuxer()
     qDebug() << "Qt5FFmpegDemuxer destroyed";
 }
 
-bool Qt5FFmpegDemuxer::initload(const QString &url)
+bool Qt5FFmpegDemuxer::initContext(const QString &url)
 {
     QMutexLocker locker(&m_mutex);
     m_url = url;

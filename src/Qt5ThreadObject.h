@@ -27,7 +27,7 @@ protected:
     // 线程运行函数（重写基类）
     void run() override;
     // 纯虚函数，子类必须实现，执行实际工作
-    virtual void loop() = 0;
+    virtual void thread() = 0;
 
 private:
     // 停止请求标志

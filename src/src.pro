@@ -20,9 +20,9 @@ HEADERS += \
     Qt5FFmpegRender.h \
     Qt5FFmpegSync.h \
     Qt5FFmpegUtils.h \
-    Qt5FFmpegmedia.h \
     Qt5FrameObject.h \
     Qt5FrameQueue.h \
+    Qt5FrameSync.h \
     Qt5FrameUtils.h \
     Qt5PacketObject.h \
     Qt5ThreadObject.h \
@@ -37,9 +37,9 @@ SOURCES += \
     Qt5FFmpegRender.cpp \
     Qt5FFmpegSync.cpp \
     Qt5FFmpegUtils.cpp \
-    Qt5FFmpegmedia.cpp \
     Qt5FrameObject.cpp \
     Qt5FrameQueue.cpp \
+    Qt5FrameSync.cpp \
     Qt5FrameUtils.cpp \
     Qt5PacketObject.cpp \
     Qt5ThreadObject.cpp \

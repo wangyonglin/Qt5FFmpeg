@@ -10,7 +10,7 @@ Qt5FFmpegDecoder::Qt5FFmpegDecoder(QObject *parent)
     qDebug() << "Qt5FFmpegDecoder created";
 }
 
-bool Qt5FFmpegDecoder::initload(AVFormatContext *ifmt_ctx,const enum AVMediaType & mediaType)
+bool Qt5FFmpegDecoder::initContext(AVFormatContext *ifmt_ctx,const enum AVMediaType & mediaType)
 {
     int ret=-1;
     if(!ifmt_ctx)return false;

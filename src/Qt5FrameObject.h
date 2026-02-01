@@ -45,7 +45,8 @@ public:
     bool isValid() const;
     bool isVideoFrame() const;
     bool isAudioFrame() const;
-
+    //
+    int64_t getFrameTime();
     // 帧数据获取
     AVFrame* frame() const;
     int64_t startTime() const;
@@ -56,6 +57,7 @@ public:
     int height() const;
     AVPixelFormat pixelFormat() const;
     int64_t ptsTime() const;
+    double pts() const;
     double duration() const;
 
     int channels() const;

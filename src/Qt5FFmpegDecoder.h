@@ -4,7 +4,6 @@
 #include <QObject>
 #include "Qt5FFmpegDemuxer.h"
 #include "Qt5FFmpegUtils.h"
-#include "Qt5FFmpegmedia.h"
 #include "Qt5FrameObject.h"
 
 class Qt5FFmpegDecoder : public QObject
@@ -14,13 +13,12 @@ public:
 
     explicit Qt5FFmpegDecoder(QObject *parent = nullptr);
 
-    bool initload(AVFormatContext *ifmt_ctx ,const enum AVMediaType & mediaType);
+    bool initContext(AVFormatContext *ifmt_ctx ,const enum AVMediaType & mediaType);
     void release();
     bool avcodec_receive_frame(const Qt5PacketObject &packetObject,
                                          Qt5FrameObject & frameObject);
     AVStream *stream();
 public:
-    Qt5FFmpegmedia ffmpegmeida;
     AVFormatContext *decifmt_ctx;
     const AVCodec * dec=nullptr;
     AVCodecContext * dec_ctx=nullptr;

@@ -1,40 +1,33 @@
-#include "Qt5FFmpegSync.h"
+#include "Qt5FrameSync.h"
 #include <QDebug>
 #include <chrono>
-Qt5FFmpegSync::Qt5FFmpegSync(QObject *parent)
+#include "Qt5FrameObject.h"
+Qt5FrameSync::Qt5FrameSync(QObject *parent)
     : QObject{parent}
+    ,m_audio_ptstime(0)
+    ,m_video_ptstime(0)
 {}
 
-int64_t Qt5FFmpegSync::audioSync(int64_t time)
+int64_t Qt5FrameSync::audioFrameObject(Qt5FrameObject & frameObject)
 {
-    return this->audiotime =time;
+    return (m_audio_ptstime =frameObject.getFrameTime());
 }
-int64_t Qt5FFmpegSync::videoSync(int64_t  time)
+int64_t Qt5FrameSync::videoFrameObject(Qt5FrameObject & frameObject)
 {
-    return videotime= time;
-}
-
-int64_t Qt5FFmpegSync::audioTime()
-{
-    return this->audiotime;
-}
-
-int64_t Qt5FFmpegSync::videoTime()
-{
-    return videotime;
+    return (m_video_ptstime=frameObject.getFrameTime());
 }
 
 
-void Qt5FFmpegSync::initSync()
+
+
+void Qt5FrameSync::initSync()
 {
     QMutexLocker locker(&mutex);
     __locktime_root_flag=false;
     __locktime_start_time_ms=0;
-    audiotime=0;
-    videotime=0;
 
 }
-void Qt5FFmpegSync::startSync()
+void Qt5FrameSync::startSync()
 {
     QMutexLocker locker(&mutex);
     if (!__locktime_root_flag)
@@ -44,13 +37,18 @@ void Qt5FFmpegSync::startSync()
     }
 }
 
-int64_t Qt5FFmpegSync::get_now_ms()
+int64_t Qt5FrameSync::diff()
+{
+    return m_audio_ptstime-m_video_ptstime;
+}
+
+int64_t Qt5FrameSync::get_now_ms()
 {
     auto now = std::chrono::system_clock::now();
     return std::chrono::duration_cast<std::chrono::milliseconds>(now.time_since_epoch()).count();
 }
 
-int64_t Qt5FFmpegSync::masterSynch()
+int64_t Qt5FrameSync::master()
 {
     QMutexLocker locker(&mutex);
     int64_t curr_time= get_now_ms();

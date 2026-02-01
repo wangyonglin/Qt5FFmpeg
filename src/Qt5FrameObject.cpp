@@ -96,7 +96,7 @@ Qt5FrameObject::~Qt5FrameObject() {
     // 智能指针会自动清理
 }
 
-bool Qt5FrameObject::create(AVFrame *frame, int64_t startTime, AVRational timeBase)
+bool Qt5FrameObject::create(AVFrame *frame, int64_t  startTime, AVRational timeBase)
 {
     if (frame) {
         m_frame.reset(av_frame_alloc());
@@ -137,6 +137,12 @@ bool Qt5FrameObject::isAudioFrame() const {
            m_frame->channels > 0;
 }
 
+int64_t Qt5FrameObject::getFrameTime()
+{
+    int64_t pts_time=m_frame ? m_frame->pts : AV_NOPTS_VALUE;
+    return (pts_time- m_startTime) * av_q2d(m_timeBase) * 1000;
+}
+
 // 获取帧数据
 AVFrame* Qt5FrameObject::frame() const {
     return m_frame.get();
@@ -165,6 +171,13 @@ AVPixelFormat Qt5FrameObject::pixelFormat() const {
 
 int64_t Qt5FrameObject::ptsTime() const {
     return m_frame ? m_frame->pts : AV_NOPTS_VALUE;
+}
+
+double Qt5FrameObject::pts() const
+{
+    // 计算视频帧的显示时间
+    return av_frame_get_best_effort_timestamp(m_frame.get()) *
+                      av_q2d(m_timeBase);
 }
 
 double Qt5FrameObject::duration() const {

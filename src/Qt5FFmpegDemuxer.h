@@ -22,7 +22,7 @@ public:
     ~Qt5FFmpegDemuxer() override;
 
     // 初始化
-    bool initload(const QString &url);
+    bool initContext(const QString &url);
     void release();
     // 读取帧
     bool readPacketObject(Qt5PacketObject & packetObject);

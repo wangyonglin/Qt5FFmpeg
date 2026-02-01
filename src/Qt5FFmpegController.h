@@ -20,7 +20,7 @@ public:
 
     bool replay(const QString &url);
     void start() ;
-    void loop() override;
+    void thread() override;
     void stop() ;
     void resume();
     void pause();

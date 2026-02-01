@@ -7,6 +7,7 @@
 #include "Qt5FFmpegController.h"
 #include "AudioController.h"
 #include "VideoController.h"
+#include "Qt5FrameSync.h"
 
 class Qt5FFmpegPlayer : public Qt5FFmpegRender
 {
@@ -18,7 +19,8 @@ public:
     void stop();
     void release();
     // ... 现有成员 ...
-    Qt5FFmpegController* controller = nullptr;
+    Qt5FFmpegSync *m_qt5_ffmpeg_sync;
+    Qt5FFmpegController* m_controller = nullptr;
     VideoController * m_video_controller;
     AudioController * m_audio_controller;
 protected:

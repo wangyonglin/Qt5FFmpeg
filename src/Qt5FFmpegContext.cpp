@@ -12,11 +12,11 @@ Qt5FFmpegContext::~Qt5FFmpegContext()
 
 }
 
-bool Qt5FFmpegContext::initload(const QString &url)
+bool Qt5FFmpegContext::initContext(const QString &url)
 {
-    if(Qt5FFmpegDemuxer::initload(url)){
-        if(!audio->initload(getFormatContext(),AVMEDIA_TYPE_AUDIO)) return false;
-        if(!video->initload(getFormatContext(),AVMEDIA_TYPE_VIDEO)) return false;
+    if(Qt5FFmpegDemuxer::initContext(url)){
+        if(!audio->initContext(getFormatContext(),AVMEDIA_TYPE_AUDIO)) return false;
+        if(!video->initContext(getFormatContext(),AVMEDIA_TYPE_VIDEO)) return false;
         return true;
     }
     return false;

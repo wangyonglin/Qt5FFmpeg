@@ -14,7 +14,7 @@ class Qt5FFmpegContext : public Qt5FFmpegDemuxer
 public:
     explicit Qt5FFmpegContext(QObject *parent = nullptr);
     ~Qt5FFmpegContext();
-    bool initload(const QString &url);
+    bool initContext(const QString &url);
     void release();
     bool getAudioReceiveFrame(const Qt5PacketObject &packetObject,
                                Qt5FrameObject & frameObject);
